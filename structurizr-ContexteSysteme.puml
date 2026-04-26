@@ -1,0 +1,29 @@
+@startuml
+LAYOUT_LEFT_RIGHT()
+title <size:24>Binomi â€” Diagramme de Contexte SystÃ¨me (Niveau 1)</size>
+
+set separator none
+left to right direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+
+Person(Utilisateur, "Utilisateur", $descr="Ã‰tudiant ou travailleur cherchant une colocation.", $tags="", $link="")
+Person(Administrateur, "Administrateur", $descr="Gestionnaire qui modÃ¨re et surveille la plateforme.", $tags="", $link="")
+System(PlateformeBinomi, "Plateforme Binomi", $descr="Plateforme web tunisienne de mise en relation pour la colocation. Annonces, candidatures, vote collectif et espaces partagÃ©s", $tags="", $link="")
+System(ServiceEmailGmailSMTP, "Service Email (Gmail SMTP)", $descr="Envoi des codes OTP et des notifications par email.", $tags="", $link="")
+
+Rel_Bi(Utilisateur, PlateformeBinomi, "Recherche annonces, postule et gÃ¨re son espace de colocation", $techn="", $tags="", $link="")
+Rel(Administrateur, PlateformeBinomi, "Valide les annonces et gÃ¨re les utilisateurs", $techn="", $tags="", $link="")
+Rel(PlateformeBinomi, ServiceEmailGmailSMTP, "Envoie les codes OTP et notifications email", $techn="", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml
